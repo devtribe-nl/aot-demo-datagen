@@ -2,15 +2,14 @@ package nl.devtribe;
 
 import jakarta.inject.Inject;
 import net.datafaker.Faker;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.IntStream;
 
 @Command(name = "generate", mixinStandardHelpOptions = true)
@@ -24,6 +23,10 @@ public class GenerateInvoiceInfoCommand implements Runnable {
 
     @Inject
     ObjectMapper objectMapper;
+
+    @Inject
+    @RestClient
+    InvoiceClient invoiceClient;
 
     @Override
     public void run() {
@@ -39,7 +42,7 @@ public class GenerateInvoiceInfoCommand implements Runnable {
             String city = faker.address().city();
             InvoiceInfo.Address address = new InvoiceInfo.Address(street, city);
 
-            System.out.println(objectMapper.writeValueAsString(new InvoiceInfo(fullName, emailAddress, address, invoicedProducts)));
+            invoiceClient.create(new InvoiceInfo(fullName, emailAddress, address, invoicedProducts));
         }
     }
 
