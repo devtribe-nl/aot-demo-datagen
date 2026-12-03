@@ -1,4 +1,4 @@
-package nl.devtribe;
+package nl.devtribe.datagen;
 
 import io.quarkus.runtime.annotations.RegisterForReflection;
 

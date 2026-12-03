@@ -1,4 +1,4 @@
-package nl.devtribe;
+package nl.devtribe.datagen;
 
 import jakarta.enterprise.inject.Produces;
 import net.datafaker.Faker;
